@@ -49,22 +49,26 @@ import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
 
         <div class="services__feed">
           <article id="service-ortho">
-            <h3>Orthopedic Physical Therapy</h3>
-            <p>Physical therapy at Forge is designed to identify the factors contributing to your symptoms and create a plan to get you back to the activities that matter to you.</p>
-            <h4>Treatment may include</h4>
-            <ul class="services__list services__list--two">
-              <li>Comprehensive movement and strength assessment</li>
-              <li>Manual therapy when appropriate</li>
-              <li>Therapeutic exercise</li>
-              <li>Progressive strength training</li>
-              <li>Mobility and movement work</li>
-              <li>Neuromuscular re-education</li>
-              <li>Education and self-management strategies</li>
-              <li>Individualized home exercise programming</li>
-            </ul>
-            <figure class="services__media services__media--portrait">
-              <Image src={neckMobImg} alt="Brandon Coveney supports a person's head during neck mobilization" quality="max" width={336} widths={[336, 672, 1024]} layout="constrained" loading="lazy" />
-            </figure>
+            <div class="services__portrait-layout">
+              <div class="services__portrait-copy">
+                <h3>Orthopedic Physical Therapy</h3>
+                <p>Physical therapy at Forge is designed to identify the factors contributing to your symptoms and create a plan to get you back to the activities that matter to you.</p>
+                <h4>Treatment may include</h4>
+                <ul class="services__list services__list--two">
+                  <li>Comprehensive movement and strength assessment</li>
+                  <li>Manual therapy when appropriate</li>
+                  <li>Therapeutic exercise</li>
+                  <li>Progressive strength training</li>
+                  <li>Mobility and movement work</li>
+                  <li>Neuromuscular re-education</li>
+                  <li>Education and self-management strategies</li>
+                  <li>Individualized home exercise programming</li>
+                </ul>
+              </div>
+              <figure class="services__media services__media--portrait">
+                <Image src={neckMobImg} alt="Brandon Coveney supports a person's head during neck mobilization" quality="max" width={336} widths={[336, 672, 1024]} layout="constrained" loading="lazy" />
+              </figure>
+            </div>
             <div class="services__condition-list">
               <div>
                 <h4>Knee &amp; Lower Extremity</h4>
@@ -118,8 +122,8 @@ import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
             <p>Whether you're returning to competitive sport or everyday activity, the goal is to make the transition back as confident as possible.</p>
           </article>
 
-          <article id="service-strength" class="services__strength">
-            <div class="services__strength-copy">
+          <article id="service-strength" class="services__portrait-layout">
+            <div class="services__portrait-copy">
               <h3>Strength &amp; Performance</h3>
               <p>Forge isn't only about recovering from injury. Strength and performance services are designed for active individuals who want to improve their physical capacity, move better, and build resilience.</p>
               <ul class="services__list services__list--two">
@@ -411,23 +415,23 @@ import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
     object-position: center 20%;
   }
 
-  .services__strength-copy > p:last-child {
+  .services__portrait-copy > :last-child {
     margin-bottom: 0;
   }
 
-  .services__strength > .services__media {
+  .services__portrait-layout > .services__media {
     margin-block: 1.25rem 0;
   }
 
   @media (min-width: 72rem) {
-    .services__strength {
+    .services__portrait-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) min(36%, 21rem);
       align-items: start;
       gap: clamp(1.75rem, 3vw, 3rem);
     }
 
-    .services__strength > .services__media {
+    .services__portrait-layout > .services__media {
       margin-block: 0;
     }
   }
@@ -598,7 +602,7 @@ import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
       gap: 1.5rem;
     }
 
-    :not(#service-ortho) > .services__list--two {
+    .services__list--two:not(#service-ortho *) {
       columns: 1;
     }
 

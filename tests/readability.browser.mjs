@@ -37,15 +37,22 @@ try {
       if (route === '/services/') {
         const columns = await page.locator('#service-ortho .services__list li').evaluateAll(items => new Set(items.map(item => item.getBoundingClientRect().x)).size);
         assert.equal(columns, width > 544 ? 2 : 1, `orthopedic treatment columns on ${label}`);
-        const strength = page.locator('#service-strength');
-        const [heading, intro, closing, photo] = await Promise.all(
-          [strength.locator('h3'), strength.locator('p').first(), strength.locator('p').last(), strength.locator('figure')].map(part => part.boundingBox())
-        );
-        if (width >= 1152) {
-          assert.ok(photo.x >= intro.x + intro.width && Math.abs(photo.y - heading.y) <= 1, `rope-climb photo sits beside the copy on ${label}`);
-        } else {
-          const gap = photo.y - (closing.y + closing.height);
-          assert.ok(gap >= 0 && gap <= 28, `rope-climb photo stacks directly below the copy on ${label}`);
+        for (const [service, copyEnd] of [['ortho', '.services__list'], ['strength', 'p:last-of-type']]) {
+          const section = page.locator(`#service-${service}`);
+          const [heading, closing, photo] = await Promise.all(
+            ['h3', copyEnd, 'figure'].map(part => section.locator(part).boundingBox())
+          );
+          if (width >= 1152) {
+            assert.ok(photo.x >= closing.x + closing.width && Math.abs(photo.y - heading.y) <= 1, `${service} photo sits beside the copy on ${label}`);
+          } else {
+            const gap = photo.y - (closing.y + closing.height);
+            assert.ok(gap >= 0 && gap <= 28, `${service} photo stacks directly below the copy on ${label}`);
+          }
+          if (service === 'ortho') {
+            const conditions = await section.locator('.services__condition-list').boundingBox();
+            const bounds = await section.boundingBox();
+            assert.ok(conditions.y >= photo.y + photo.height && conditions.width === bounds.width, `orthopedic conditions span the section below the photo on ${label}`);
+          }
         }
       }
     }
