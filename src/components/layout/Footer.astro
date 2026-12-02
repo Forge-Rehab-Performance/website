@@ -1,11 +1,7 @@
 ---
 import { primaryNavigation } from '../../config/navigation';
 import { siteConfig } from '../../config/site';
-interface Props {
-  hideAvailability?: boolean;
-}
 
-const { hideAvailability = false } = Astro.props;
 const { contact, booking } = siteConfig;
 ---
 <footer class="site-footer-wrapper">
@@ -30,9 +26,9 @@ const { contact, booking } = siteConfig;
         <p>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : 'Email coming soon'}</p>
         <p>{contact.address ?? 'Location coming soon'}</p>
         {contact.gymName && <p>Inside {contact.gymName}</p>}
-        {(!booking.url || !hideAvailability) && (
-          <p class="footer-booking-note">{booking.url ? 'Online scheduling available' : 'Online scheduling coming soon'}</p>
-        )}
+        <p class="footer-booking-note">
+          {booking.url ? <a href={booking.url}>Schedule a visit online</a> : 'Online scheduling coming soon'}
+        </p>
       </div>
       
       <div class="footer-about">
