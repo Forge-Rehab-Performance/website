@@ -1,5 +1,8 @@
 ---
 import BookingStatus from '../../BookingStatus.astro';
+import { Image } from 'astro:assets';
+import kneeMobImg from '../../../assets/photography/knee-mob.jpg';
+import lumbarNeedlingImg from '../../../assets/photography/dn-lumbar.jpg';
 import { rapidResetPackages } from '../../../data/pricing';
 import { siteConfig } from '../../../config/site';
 ---
@@ -76,6 +79,8 @@ import { siteConfig } from '../../../config/site';
         </article>
       </div>
 
+      <Image class="pricing__photo" src={kneeMobImg} alt="Brandon Coveney performs knee mobilization on a treatment table" quality="max" width={576} layout="constrained" loading="lazy" />
+
       <div class="pricing__package-heading">
         <div>
           <p class="eyebrow">FORGE PACKAGES</p>
@@ -127,6 +132,8 @@ import { siteConfig } from '../../../config/site';
           ))}
         </div>
       </section>
+
+      <Image class="pricing__photo pricing__photo--needling" src={lumbarNeedlingImg} alt="Close-up of dry needling on the lower back" quality="max" width={384} widths={[384, 768, 1152]} layout="constrained" loading="lazy" />
 
       <aside class="pricing__member-benefit" aria-labelledby="member-benefit-title">
         <h3 id="member-benefit-title">{siteConfig.contact.gymName} Member Benefit</h3>
@@ -290,6 +297,21 @@ import { siteConfig } from '../../../config/site';
     margin-right: .45rem;
     color: var(--gold-bright);
     content: '→';
+  }
+
+  .pricing__photo {
+    display: block;
+    width: min(100%, 36rem);
+    height: auto;
+    margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
+    border-radius: var(--radius);
+  }
+
+  .pricing__photo--needling {
+    width: min(100%, 24rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 58%;
   }
 
   .pricing__package-heading {

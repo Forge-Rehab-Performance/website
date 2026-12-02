@@ -1,12 +1,13 @@
 ---
 import BookingStatus from '../../BookingStatus.astro';
 import { Image } from 'astro:assets';
-import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
+import brandonHeadshotImg from '../../../assets/photography/brandon-headshot.jpg';
+import coveneyFamilyImg from '../../../assets/photography/coveney-fam.jpg';
 ---
 
 <section class="inner-hero inner-hero--about" aria-labelledby="about-title">
     <div class="section-shell about-hero__grid">
-      <div class="about-hero__mark"><Image src={heroRehabImg} alt="Placeholder portrait of physical therapist" fetchpriority="high" /></div>
+      <div class="about-hero__mark"><Image src={brandonHeadshotImg} alt="Brandon Coveney standing in the gym" quality="max" width={368} widths={[368, 640, 750, 1080]} layout="constrained" priority /></div>
       <div class="about-hero__copy">
         <p class="eyebrow">MEET DR. COVENEY</p>
         <h1 id="about-title">Physical therapist.<br /><span>Coach. Athlete.</span><br />Husband. Dad.</h1>
@@ -81,7 +82,12 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
   <section class="about-values surface-light" aria-label="Dr. Brandon's approach to movement and family">
     <div class="section-shell about-values__grid">
       <article><p class="eyebrow">I PRACTICE WHAT I PREACH</p><h2>Movement is part of my life, too.</h2><p>I make staying active a priority in my own life—not because I'm trying to be an elite athlete, but because I believe movement, strength, and physical health should be part of everyday life.</p><p>Sometimes it's about being strong enough to keep up with your kids. Sometimes it's getting back to the sport you love. Sometimes it's simply feeling confident in your body.</p></article>
-      <article><p class="eyebrow">BEYOND THE CLINIC</p><h2>Family comes first.</h2><p>Outside of Forge, I'm a husband and a dad to a son and daughter. Our family also includes our dog, which means life outside of work is rarely quiet—and I wouldn't have it any other way.</p><p>Your goals don't have to be athletic to matter. They just have to matter to you.</p></article>
+      <article>
+        <p class="eyebrow">BEYOND THE CLINIC</p><h2>Family comes first.</h2>
+        <p>Outside of Forge, I'm a husband and a dad to a son and daughter. Our family also includes our dog, which means life outside of work is rarely quiet—and I wouldn't have it any other way.</p>
+        <p>Your goals don't have to be athletic to matter. They just have to matter to you.</p>
+        <Image class="about-values__photo" src={coveneyFamilyImg} alt="The Coveney family together in the gym" quality="max" width={680} layout="constrained" loading="lazy" />
+      </article>
     </div>
   </section>
 
@@ -103,5 +109,13 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
 <style>
   p:not(.eyebrow, .about-credential, .editorial-quote, .hero-lede) {
     font-size: 1rem;
+  }
+
+  .about-values__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.5rem;
+    border-radius: var(--radius);
   }
 </style>

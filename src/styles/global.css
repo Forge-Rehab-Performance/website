@@ -226,7 +226,6 @@ h3 {
   text-decoration: none;
 }
 
-.stock-disclosure,
 figcaption {
   color: var(--muted-dark);
   font-size: .7rem;
@@ -500,6 +499,7 @@ figcaption {
 
 .home-hero__media {
   position: relative;
+  align-self: center;
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -517,18 +517,17 @@ figcaption {
 }
 
 .home-hero__media img {
+  display: block;
   width: 100%;
-  height: 100%;
-  min-height: 38rem;
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 38rem;
   object-fit: cover;
   object-position: 50% 48%;
-  filter: grayscale(.12) contrast(1.06) brightness(.72);
+  filter: brightness(.92);
 }
 
-.home-hero__media figcaption,
-.approach-hero__media figcaption,
-.approach-stage__media figcaption,
-.approach-life figure figcaption {
+.approach-stage__media figcaption {
   position: absolute;
   z-index: 2;
   right: .85rem;
@@ -727,14 +726,6 @@ figcaption {
   filter: grayscale(.15) contrast(1.06) brightness(.82);
 }
 
-.home-audience-feature>figcaption {
-  position: absolute;
-  z-index: 3;
-  top: .65rem;
-  right: .75rem;
-  color: rgba(255, 255, 255, .64);
-}
-
 .home-audience-feature__labels {
   position: absolute;
   z-index: 2;
@@ -771,10 +762,6 @@ figcaption {
   margin-bottom: 0;
   color: #dedcd5;
   font-size: 1rem;
-}
-
-.home-audiences .stock-disclosure {
-  margin: .8rem 0 0;
 }
 
 .home-services {
@@ -854,28 +841,22 @@ figcaption {
   align-items: center;
 }
 
-.home-brandon__mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 24rem;
+.home-brandon__mark,
+.about-hero__mark {
+  width: min(100%, 23rem);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: radial-gradient(circle, #22251f 0%, var(--surface-1) 66%);
 }
 
-.home-brandon__mark::after {
-  position: absolute;
-  inset: 1rem;
-  content: '';
-  border: 1px solid rgba(201, 154, 58, .18);
-}
-
-.home-brandon__mark img {
-  width: min(72%, 20rem);
-  opacity: .92;
-  filter: sepia(.15) saturate(.8);
+.home-brandon__mark img,
+.about-hero__mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 37%;
 }
 
 .home-brandon__copy h2 {
@@ -1001,8 +982,8 @@ figcaption {
   height: 100%;
   min-height: 34rem;
   object-fit: cover;
-  object-position: center 42%;
-  filter: grayscale(.2) contrast(1.08) brightness(.62);
+  object-position: center 17%;
+  filter: brightness(.92);
 }
 
 .approach-index {
@@ -1384,8 +1365,11 @@ figcaption {
     padding: 3.2rem 0 2.6rem;
   }
 
-  .home-hero__media,
-  .home-hero__media img,
+  .home-hero__media img {
+    aspect-ratio: 3 / 2;
+    max-height: 25rem;
+  }
+
   .approach-hero__media,
   .approach-hero__media img {
     min-height: 25rem;
@@ -1415,10 +1399,6 @@ figcaption {
 
   .home-services header {
     position: static;
-  }
-
-  .home-brandon__mark {
-    min-height: 19rem;
   }
 
   .home-close .booking-status,
@@ -2005,20 +1985,6 @@ figcaption {
   align-items: center;
 }
 
-.about-hero__mark {
-  display: grid;
-  place-items: center;
-  min-height: 31rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: radial-gradient(circle, #262920, var(--surface-1) 68%);
-}
-
-.about-hero__mark img {
-  width: min(70%, 20rem);
-  filter: sepia(.14) saturate(.86);
-}
-
 .about-hero__copy h1 {
   max-width: 12ch;
 }
@@ -2267,10 +2233,6 @@ figcaption {
   .inner-hero__aside,
   .interior-heading>p:last-child {
     justify-self: start;
-  }
-
-  .about-hero__mark {
-    min-height: 20rem;
   }
 
   .about-forge__lead h2 {

@@ -24,7 +24,7 @@ try {
     assert.ok(labelSizes.every((size) => size >= 14), `secondary text must be at least 14px: ${labelSizes}`);
     const founding = page.locator('.founding-banner');
     assert.equal(await founding.getByRole('heading', { name: 'Founding Forge 10', exact: true }).count(), 1);
-    assert.match(await founding.innerText(), /first 10 members/);
+    assert.match(await founding.innerText(), /only 10 spots available/i);
     assert.equal(await founding.locator('.founding-banner__number').textContent(), '10');
     assert.equal(await page.getByRole('heading', { name: 'Physical Therapy Packages', exact: true }).count(), 1);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://rehabforge.com/pricing/');
@@ -47,6 +47,17 @@ try {
     const guidanceBounds = await page.locator('.pricing__support').boundingBox();
     assert.ok(benefitBounds.y >= rapidBounds.y + rapidBounds.height);
     assert.ok(guidanceBounds.y >= benefitBounds.y + benefitBounds.height);
+    for (const [name, previous, next] of [
+      [/knee mobilization/i, page.locator('.pricing__summary'), page.getByRole('heading', { name: 'Physical Therapy Packages', exact: true })],
+      [/dry needling/i, rapid, benefit],
+    ]) {
+      const photo = page.getByRole('img', { name });
+      assert.equal(await photo.count(), 1, `one accessible ${name} photo`);
+      await photo.scrollIntoViewIfNeeded();
+      const [bounds, before, after] = await Promise.all([photo.boundingBox(), previous.boundingBox(), next.boundingBox()]);
+      assert.ok(bounds.y >= before.y + before.height && bounds.y + bounds.height <= after.y, `${name} photo is in the intended position at ${width}px`);
+      await photo.evaluate(image => image.decode());
+    }
     await page.addScriptTag({ content: readFileSync('node_modules/axe-core/axe.min.js', 'utf8') });
     const audit = await page.evaluate(async () => (await window.axe.run({ include: ['.pricing__rapid-reset', '.pricing__member-benefit'] })).violations);
     assert.deepEqual(audit.map(({ id }) => id), [], `Rapid Reset accessibility at ${width}px`);

@@ -1,8 +1,9 @@
 ---
 import BookingStatus from '../../BookingStatus.astro';
 import { Image } from 'astro:assets';
-import heroMobilityImg from '../../../assets/hero_mobility.jpg';
-import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
+import neckMobImg from '../../../assets/photography/neck-mob.jpg';
+import shoulderErImg from '../../../assets/photography/shoulder-er.jpg';
+import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
 ---
 
 <div class="services-page">
@@ -61,8 +62,8 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
               <li>Education and self-management strategies</li>
               <li>Individualized home exercise programming</li>
             </ul>
-            <figure class="services__media">
-              <Image src={heroMobilityImg} alt="Mobility exercise in gym" loading="lazy" />
+            <figure class="services__media services__media--portrait">
+              <Image src={neckMobImg} alt="Brandon Coveney supports a person's head during neck mobilization" quality="max" width={336} widths={[336, 672, 1024]} layout="constrained" loading="lazy" />
             </figure>
             <div class="services__condition-list">
               <div>
@@ -104,7 +105,7 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
             </ul>
             <p>Your rehabilitation progresses based on your procedure, your recovery, and your goals.</p>
             <figure class="services__media">
-              <Image src={heroRehabImg} alt="Rehabilitation session" loading="lazy" />
+              <Image src={shoulderErImg} alt="Brandon Coveney guides a shoulder rotation exercise" quality="max" width={1080} widths={[400, 800, 1080, 1440, 1920]} sizes="(max-width: 52rem) calc(100vw - 2rem), min(calc(100vw - 23rem), 1000px)" layout="constrained" loading="lazy" />
             </figure>
           </article>
 
@@ -125,6 +126,9 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
             </ul>
             <blockquote>“I'm not injured. I just don't feel like I'm moving as well as I should.”</blockquote>
             <p>That's where we can help.</p>
+            <figure class="services__media services__media--portrait">
+              <Image src={adamRopeClimbImg} alt="Adam climbs a rope while Brandon Coveney watches from below" quality="max" width={336} widths={[336, 672, 1024]} layout="constrained" loading="lazy" />
+            </figure>
           </article>
         </div>
       </div>
@@ -390,9 +394,19 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
     height: auto;
     max-height: 24rem;
     object-fit: cover;
-    object-position: center;
+    object-position: center 30%;
     display: block;
-    filter: grayscale(.15) contrast(1.06) brightness(.85);
+  }
+
+  .services__media--portrait {
+    width: min(100%, 21rem);
+    margin-inline: auto;
+  }
+
+  .services__media--portrait img {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+    object-position: center 20%;
   }
 
   .services__condition-list {

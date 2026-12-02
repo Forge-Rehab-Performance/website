@@ -2,10 +2,13 @@
 import BookingStatus from '../../BookingStatus.astro';
 import WhyChooseForge from './WhyChooseForge.astro';
 import { Image } from 'astro:assets';
-import heroStrengthImg from '../../../assets/hero_strength.jpg';
-import familyImg from '../../../assets/home-family.webp';
-import kettlebellImg from '../../../assets/home-kettlebell.webp';
-import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
+import ptConsultImg from '../../../assets/photography/pt-consult.jpg';
+import caelRunningImg from '../../../assets/photography/cael-running.jpg';
+import adamDeadliftImg from '../../../assets/photography/adam-deadlift.jpg';
+import brandonHeadshotImg from '../../../assets/photography/brandon-headshot.jpg';
+
+const audienceWidths = [400, 660, 800, 1080, 1320, 1600, 2048];
+const audienceSizes = '(max-width: 52rem) calc(100vw - 2rem), min(50vw, 660px)';
 ---
 
 <div class="section-shell home-scheduling"><BookingStatus hideAvailability /></div>
@@ -19,8 +22,7 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
       </div>
 
       <figure class="home-hero__media">
-        <Image src={heroStrengthImg} alt="A person performs a single-leg barbell back squat" fetchpriority="high" />
-        <figcaption>Licensed demo stock. Does not depict Forge people, facilities, treatment, or outcomes.</figcaption>
+        <Image src={ptConsultImg} alt="Brandon Coveney talks with a woman seated on a treatment table" quality="max" width={960} widths={[400, 800, 960, 1200, 1600, 1920, 2048]} sizes="(max-width: 52rem) calc(100vw - 2rem), (max-width: 64rem) calc(75vw - 2.25rem), min(81vw, 912px)" layout="constrained" priority />
       </figure>
     </div>
 
@@ -66,23 +68,20 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
       </header>
       <div class="home-audiences__grid">
         <figure class="home-audience-feature">
-          <Image src={familyImg} alt="A family plays together with a flying disc in a sunny yard" loading="lazy" />
-          <figcaption>Stock photography.</figcaption>
+          <Image src={caelRunningImg} alt="A boy runs toward a woman holding a child in the gym" quality="max" width={660} widths={audienceWidths} sizes={audienceSizes} layout="constrained" loading="lazy" />
           <div class="home-audience-feature__labels">
             <article><h3>Active Adults</h3><p>Whether you're walking the dog, chasing kids, or gardening, stay pain-free in your daily life.</p></article>
             <article><h3>Weekend Warriors</h3><p>Run. Lift. Golf. Ski. Play. Don't let injury dictate your weekends.</p></article>
           </div>
         </figure>
         <figure class="home-audience-feature">
-          <Image src={kettlebellImg} alt="A person lifts a yellow kettlebell during a gym workout" loading="lazy" />
-          <figcaption>Stock photography.</figcaption>
+          <Image src={adamDeadliftImg} alt="Adam sets up for a barbell deadlift" quality="max" width={660} widths={audienceWidths} sizes={audienceSizes} layout="constrained" loading="lazy" />
           <div class="home-audience-feature__labels">
             <article><h3>Athletes</h3><p>Return to your sport prepared for the demands of competition.</p></article>
             <article><h3>Strength &amp; Fitness Enthusiasts</h3><p>Keep training in the gym, lifting, or taking classes without working around pain.</p></article>
           </div>
         </figure>
       </div>
-      <p class="stock-disclosure">Imagery does not depict Forge people, patients, clinicians, facilities, treatment, or outcomes.</p>
     </div>
   </section>
 
@@ -106,7 +105,7 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
 
   <section class="home-brandon" aria-labelledby="brandon-title">
     <div class="section-shell home-brandon__grid">
-      <div class="home-brandon__mark" aria-hidden="true"><Image src={heroRehabImg} alt="" loading="lazy" /></div>
+      <div class="home-brandon__mark"><Image src={brandonHeadshotImg} alt="Brandon Coveney standing in the gym" quality="max" width={368} widths={[368, 640, 750, 1080]} layout="constrained" loading="lazy" /></div>
       <div class="home-brandon__copy">
         <p class="eyebrow">MEET DR. COVENEY</p>
         <h2 id="brandon-title">Expertise. Experience. Personalized care.</h2>
@@ -156,12 +155,6 @@ import heroRehabImg from '../../../assets/hero_rehabilitation.jpg';
   .home-audience-feature::after { display: none; }
   .home-audience-feature > img { height: auto; aspect-ratio: 3 / 2; filter: none; }
   .home-audience-feature__labels { position: static; }
-  .home-audience-feature > figcaption {
-    padding: .25rem .5rem;
-    color: var(--ivory);
-    background: rgba(10, 11, 10, .85);
-    border-radius: var(--radius);
-  }
 
   @media (max-width: 52rem) {
     .home-scheduling { justify-content: flex-start; }

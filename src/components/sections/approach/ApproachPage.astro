@@ -1,8 +1,8 @@
 ---
 import BookingStatus from '../../BookingStatus.astro';
 import { Image } from 'astro:assets';
-import heroBasketballImg from '../../../assets/hero_basketball.jpg';
-import heroRunningImg from '../../../assets/hero_running.jpg';
+import jamPressImg from '../../../assets/photography/jam-oh-press.jpg';
+import jamHoldingMauraImg from '../../../assets/photography/jam-holding-maura.jpg';
 ---
 
 <section class="approach-hero" aria-labelledby="approach-title">
@@ -15,8 +15,7 @@ import heroRunningImg from '../../../assets/hero_running.jpg';
         <a class="text-link" href="/">← Back to Home</a>
       </div>
       <figure class="approach-hero__media">
-        <Image src={heroBasketballImg} alt="A basketball player moves on an indoor court" fetchpriority="high" />
-        <figcaption>Licensed demo stock. Does not depict Forge people, facilities, treatment, or outcomes.</figcaption>
+        <Image src={jamPressImg} alt="A woman presses a barbell overhead in the gym" quality="max" width={800} widths={[400, 600, 800, 1200, 1365]} sizes="(max-width: 52rem) calc(100vw - 2rem), (max-width: 64rem) calc(50vw - 1.5rem), min(45vw, 595px)" layout="constrained" priority />
       </figure>
     </div>
   </section>
@@ -105,8 +104,7 @@ import heroRunningImg from '../../../assets/hero_running.jpg';
   <section class="approach-life surface-light" aria-labelledby="life-title">
     <div class="section-shell approach-life__grid">
       <figure>
-        <Image src={heroRunningImg} alt="Two runners stand at starting blocks on an outdoor track" loading="lazy" />
-        <figcaption>Licensed demo stock.</figcaption>
+        <Image src={jamHoldingMauraImg} alt="A woman lifts a smiling child in the gym" quality="max" width={600} widths={[400, 600, 800, 1080, 1365]} sizes="(max-width: 52rem) calc(100vw - 2rem), min(37vw, 510px)" layout="constrained" loading="lazy" />
       </figure>
       <div class="approach-life__copy">
         <p class="eyebrow">INDIVIDUALIZED CARE</p>
