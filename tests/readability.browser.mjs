@@ -20,7 +20,7 @@ try {
     '/about/': '.about-story .prose-column p:not(.editorial-quote), .journey-path__content p, .about-forge .prose-column p, .about-values p:not(.eyebrow), .about-philosophy p:not(.eyebrow), [aria-labelledby="about-close-title"] p:not(.eyebrow)',
     '/faq/': '.faq-item > div p, .faq-bullet-list li',
   };
-  for (const width of [1440, 1050, 768, 390, 320]) {
+  for (const width of [1440, 1152, 1050, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [route, selector] of Object.entries(bodyText)) {
       const label = `${route} at ${width}px`;
@@ -37,23 +37,31 @@ try {
       if (route === '/services/') {
         const columns = await page.locator('#service-ortho .services__list li').evaluateAll(items => new Set(items.map(item => item.getBoundingClientRect().x)).size);
         assert.equal(columns, width > 544 ? 2 : 1, `orthopedic treatment columns on ${label}`);
-        for (const [service, copyEnd] of [['ortho', '.services__list'], ['strength', 'p:last-of-type']]) {
-          const section = page.locator(`#service-${service}`);
-          const [heading, closing, photo] = await Promise.all(
-            ['h3', copyEnd, 'figure'].map(part => section.locator(part).boundingBox())
-          );
-          if (width >= 1152) {
-            assert.ok(photo.x >= closing.x + closing.width && Math.abs(photo.y - heading.y) <= 1, `${service} photo sits beside the copy on ${label}`);
-          } else {
-            const gap = photo.y - (closing.y + closing.height);
-            assert.ok(gap >= 0 && gap <= 28, `${service} photo stacks directly below the copy on ${label}`);
-          }
-          if (service === 'ortho') {
-            const conditions = await section.locator('.services__condition-list').boundingBox();
-            const bounds = await section.boundingBox();
-            assert.ok(conditions.y >= photo.y + photo.height && conditions.width === bounds.width, `orthopedic conditions span the section below the photo on ${label}`);
-          }
+        const ortho = page.locator('#service-ortho');
+        const [treatment, neckPhoto, firstGroup, secondGroup, lastGroup] = await Promise.all(
+          ['.services__list', 'figure', '.services__condition-list > div:nth-child(1)', '.services__condition-list > div:nth-child(2)', '.services__condition-list > div:nth-child(4)'].map(part => ortho.locator(part).boundingBox())
+        );
+        assert.ok(neckPhoto.y >= treatment.y + treatment.height, `treatment list stays above the neck photo on ${label}`);
+        if (width >= 1152) {
+          assert.ok(firstGroup.x < secondGroup.x && secondGroup.x + secondGroup.width <= neckPhoto.x && Math.abs(firstGroup.y - neckPhoto.y) <= 1, `neck photo is the third conditions column on ${label}`);
+        } else {
+          assert.ok(neckPhoto.y >= lastGroup.y + lastGroup.height, `neck photo stacks after the conditions on ${label}`);
         }
+
+        const strength = page.locator('#service-strength');
+        const [heading, closing, photo] = await Promise.all(
+          ['h3', 'p:last-of-type', 'figure'].map(part => strength.locator(part).boundingBox())
+        );
+        if (width >= 1152) {
+          assert.ok(photo.x >= closing.x + closing.width && Math.abs(photo.y - heading.y) <= 1, `strength photo sits beside the copy on ${label}`);
+        } else {
+          const gap = photo.y - (closing.y + closing.height);
+          assert.ok(gap >= 0 && gap <= 28, `strength photo stacks directly below the copy on ${label}`);
+        }
+      }
+      if (route === '/about/' && width === 1440) {
+        const portrait = await page.locator('.about-hero__mark img').boundingBox();
+        assert.ok(portrait.width >= 410 && portrait.width <= 430, `About portrait is modestly larger on ${label}`);
       }
     }
     console.log(`Readability verified across all five pages at ${width}px`);

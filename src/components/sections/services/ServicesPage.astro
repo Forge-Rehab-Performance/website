@@ -49,27 +49,20 @@ import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
 
         <div class="services__feed">
           <article id="service-ortho">
-            <div class="services__portrait-layout">
-              <div class="services__portrait-copy">
-                <h3>Orthopedic Physical Therapy</h3>
-                <p>Physical therapy at Forge is designed to identify the factors contributing to your symptoms and create a plan to get you back to the activities that matter to you.</p>
-                <h4>Treatment may include</h4>
-                <ul class="services__list services__list--two">
-                  <li>Comprehensive movement and strength assessment</li>
-                  <li>Manual therapy when appropriate</li>
-                  <li>Therapeutic exercise</li>
-                  <li>Progressive strength training</li>
-                  <li>Mobility and movement work</li>
-                  <li>Neuromuscular re-education</li>
-                  <li>Education and self-management strategies</li>
-                  <li>Individualized home exercise programming</li>
-                </ul>
-              </div>
-              <figure class="services__media services__media--portrait">
-                <Image src={neckMobImg} alt="Brandon Coveney supports a person's head during neck mobilization" quality="max" width={336} widths={[336, 672, 1024]} layout="constrained" loading="lazy" />
-              </figure>
-            </div>
-            <div class="services__condition-list">
+            <h3>Orthopedic Physical Therapy</h3>
+            <p>Physical therapy at Forge is designed to identify the factors contributing to your symptoms and create a plan to get you back to the activities that matter to you.</p>
+            <h4>Treatment may include</h4>
+            <ul class="services__list services__list--two">
+              <li>Comprehensive movement and strength assessment</li>
+              <li>Manual therapy when appropriate</li>
+              <li>Therapeutic exercise</li>
+              <li>Progressive strength training</li>
+              <li>Mobility and movement work</li>
+              <li>Neuromuscular re-education</li>
+              <li>Education and self-management strategies</li>
+              <li>Individualized home exercise programming</li>
+            </ul>
+            <div class="services__condition-list services__condition-list--with-photo">
               <div>
                 <h4>Knee &amp; Lower Extremity</h4>
                 <ul><li>Knee pain</li><li>Patellofemoral pain</li><li>Tendinopathies</li><li>ACL rehabilitation</li><li>Meniscus injuries</li><li>Hip and lower-extremity injuries</li><li>Ankle/foot ligamentous injuries</li></ul>
@@ -86,6 +79,9 @@ import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
                 <h4>Other Orthopedic Conditions</h4>
                 <ul><li>Tendon and muscle injuries</li><li>Joint pain</li><li>Overuse injuries</li><li>Movement-related pain</li></ul>
               </div>
+              <figure class="services__media services__media--portrait">
+                <Image src={neckMobImg} alt="Brandon Coveney supports a person's head during neck mobilization" quality="max" width={336} widths={[336, 672, 1024]} layout="constrained" loading="lazy" />
+              </figure>
             </div>
           </article>
 
@@ -441,6 +437,22 @@ import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
     margin-top: 2rem;
+  }
+
+  .services__condition-list--with-photo > figure {
+    grid-column: 1 / -1;
+    margin-block: 0;
+    align-self: start;
+  }
+
+  @media (min-width: 72rem) {
+    .services__condition-list--with-photo {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) min(36%, 21rem);
+    }
+
+    .services__condition-list--with-photo > figure {
+      grid-area: 1 / 3 / span 2;
+    }
   }
 
   .services__condition-list h4 {
