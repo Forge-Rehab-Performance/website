@@ -118,14 +118,16 @@ import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
             <p>Whether you're returning to competitive sport or everyday activity, the goal is to make the transition back as confident as possible.</p>
           </article>
 
-          <article id="service-strength">
-            <h3>Strength &amp; Performance</h3>
-            <p>Forge isn't only about recovering from injury. Strength and performance services are designed for active individuals who want to improve their physical capacity, move better, and build resilience.</p>
-            <ul class="services__list services__list--two">
-              <li>Strength development</li><li>Movement assessment</li><li>Mobility</li><li>Stability and control</li><li>Exercise programming</li><li>Performance-focused training</li><li>Training around previous injuries</li><li>Injury risk reduction</li>
-            </ul>
-            <blockquote>“I'm not injured. I just don't feel like I'm moving as well as I should.”</blockquote>
-            <p>That's where we can help.</p>
+          <article id="service-strength" class="services__strength">
+            <div class="services__strength-copy">
+              <h3>Strength &amp; Performance</h3>
+              <p>Forge isn't only about recovering from injury. Strength and performance services are designed for active individuals who want to improve their physical capacity, move better, and build resilience.</p>
+              <ul class="services__list services__list--two">
+                <li>Strength development</li><li>Movement assessment</li><li>Mobility</li><li>Stability and control</li><li>Exercise programming</li><li>Performance-focused training</li><li>Training around previous injuries</li><li>Injury risk reduction</li>
+              </ul>
+              <blockquote>“I'm not injured. I just don't feel like I'm moving as well as I should.”</blockquote>
+              <p>That's where we can help.</p>
+            </div>
             <figure class="services__media services__media--portrait">
               <Image src={adamRopeClimbImg} alt="Adam climbs a rope while Brandon Coveney watches from below" quality="max" width={336} widths={[336, 672, 1024]} layout="constrained" loading="lazy" />
             </figure>
@@ -407,6 +409,27 @@ import adamRopeClimbImg from '../../../assets/photography/adam-rope-climb.jpg';
     aspect-ratio: 4 / 5;
     max-height: none;
     object-position: center 20%;
+  }
+
+  .services__strength-copy > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .services__strength > .services__media {
+    margin-block: 1.25rem 0;
+  }
+
+  @media (min-width: 72rem) {
+    .services__strength {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(36%, 21rem);
+      align-items: start;
+      gap: clamp(1.75rem, 3vw, 3rem);
+    }
+
+    .services__strength > .services__media {
+      margin-block: 0;
+    }
   }
 
   .services__condition-list {

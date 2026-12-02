@@ -37,6 +37,16 @@ try {
       if (route === '/services/') {
         const columns = await page.locator('#service-ortho .services__list li').evaluateAll(items => new Set(items.map(item => item.getBoundingClientRect().x)).size);
         assert.equal(columns, width > 544 ? 2 : 1, `orthopedic treatment columns on ${label}`);
+        const strength = page.locator('#service-strength');
+        const [heading, intro, closing, photo] = await Promise.all(
+          [strength.locator('h3'), strength.locator('p').first(), strength.locator('p').last(), strength.locator('figure')].map(part => part.boundingBox())
+        );
+        if (width >= 1152) {
+          assert.ok(photo.x >= intro.x + intro.width && Math.abs(photo.y - heading.y) <= 1, `rope-climb photo sits beside the copy on ${label}`);
+        } else {
+          const gap = photo.y - (closing.y + closing.height);
+          assert.ok(gap >= 0 && gap <= 28, `rope-climb photo stacks directly below the copy on ${label}`);
+        }
       }
     }
     console.log(`Readability verified across all five pages at ${width}px`);
