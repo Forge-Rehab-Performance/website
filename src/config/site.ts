@@ -4,6 +4,7 @@ export const siteConfig = {
   accessibleName: 'Forge Rehab and Performance',
   tagline: 'Recover. Build. Perform.',
   description: 'One-on-one physical therapy for active people who expect more from their recovery.',
+  url: 'https://rehabforge.com',
   basePath: '',
   logo: '/assets/branding/forge-mark.svg',
   socialImage: '/assets/branding/forge-social.png',

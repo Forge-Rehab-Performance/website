@@ -1,0 +1,13 @@
+---
+import PrivacyPolicy from '../components/sections/privacy/PrivacyPolicy.astro';
+import { siteConfig } from '../config/site';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title={`Privacy Policy | ${siteConfig.name}`}
+  description={`Learn how ${siteConfig.name} collects, uses, and protects personal information provided through its website.`}
+  currentPage="privacy-policy"
+>
+  <PrivacyPolicy />
+</SiteLayout>

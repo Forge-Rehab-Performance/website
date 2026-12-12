@@ -1,0 +1,119 @@
+---
+import { parsePhoneNumberFromString } from 'libphonenumber-js/min';
+import { siteConfig } from '../../../config/site';
+
+const { name, contact, url } = siteConfig;
+const phone = contact.phone ? parsePhoneNumberFromString(contact.phone, 'US') : undefined;
+---
+
+<article class="section-shell privacy-policy" aria-labelledby="privacy-title">
+  <header class="privacy-policy__heading">
+    <h1 id="privacy-title">Privacy Policy</h1>
+    <p class="privacy-policy__byline">
+      <strong>{name}</strong><br />
+      Effective Date: <time datetime="2026-12-08">December 8, 2026</time>
+    </p>
+  </header>
+
+  <p>{name} respects your privacy and is committed to protecting the personal information you provide when visiting our website or contacting our practice.</p>
+
+  <h2>Information We Collect</h2>
+  <p>We may collect personal information that you voluntarily provide through our website, including your name, email address, phone number, and information submitted through contact or appointment inquiry forms.</p>
+  <p>Our website may also collect certain technical information, such as your IP address, browser type, device information, and pages visited, depending on the website services and analytics tools in use.</p>
+
+  <h2>How We Use Your Information</h2>
+  <p>Information collected through our website may be used to:</p>
+  <ul>
+    <li>Respond to questions and inquiries.</li>
+    <li>Communicate about services and appointments.</li>
+    <li>Provide information about {name}.</li>
+    <li>Improve website functionality and visitor experience.</li>
+    <li>Maintain website security and prevent misuse.</li>
+  </ul>
+
+  <h2>Appointment Scheduling and Payment Services</h2>
+  <p>{name} uses third-party services to facilitate appointment scheduling, payment processing, and patient management. Information submitted through these services is subject to their applicable privacy and security practices.</p>
+  <p>Please refer to the applicable privacy policies of these providers for additional information.</p>
+
+  <h2>Sharing of Information</h2>
+  <p>We do not sell your personal information.</p>
+  <p>We may share information with service providers when reasonably necessary to operate our business, provide requested services, process payments, or maintain our website. We may also disclose information when required by law.</p>
+
+  <h2>Cookies and Website Analytics</h2>
+  <p>Our website or third-party website services may use cookies or similar technologies to support website functionality, understand website traffic, and improve the visitor experience. You may be able to manage cookies through your browser settings.</p>
+
+  <h2>Protection of Information</h2>
+  <p>We take reasonable measures to protect personal information from unauthorized access, use, or disclosure. However, no method of electronic transmission or storage can be guaranteed to be completely secure.</p>
+
+  <h2>Patient Health Information</h2>
+  <p>Information collected in connection with physical therapy services, including medical history, treatment records, and clinical documentation, is handled separately from general website inquiries and is subject to applicable privacy requirements.</p>
+  <p>Please do not submit sensitive medical information through general website contact forms.</p>
+
+  <h2>Your Privacy Rights</h2>
+  <p>You may contact {name} to request information about personal information collected through our website or to ask questions about how your information is handled. Applicable privacy rights may vary depending on the nature of the information and relevant law.</p>
+
+  <h2>Contact Information</h2>
+  <p>For questions regarding this Privacy Policy, please contact:</p>
+  <address>
+    {name}<br />
+    {contact.email && <>Email: <a href={`mailto:${contact.email}`}>{contact.email}</a><br /></>}
+    {phone && <>Phone: <a href={phone.getURI()}>{phone.formatNational()}</a><br /></>}
+    Website: <a href={url}>{url}</a>
+  </address>
+
+  <p>We may update this Privacy Policy periodically. Any updates will be posted on this page with a revised effective date.</p>
+</article>
+
+<style>
+  .privacy-policy {
+    max-width: 44rem;
+    padding-block: clamp(2.5rem, 7vw, 6rem);
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .privacy-policy__heading {
+    margin-bottom: 1.75rem;
+  }
+
+  h1,
+  h2 {
+    color: var(--ivory);
+  }
+
+  h1 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.75rem, 6vw, 4.25rem);
+  }
+
+  .privacy-policy__byline {
+    padding-inline-start: 0.875rem;
+    border-inline-start: 2px solid var(--gold-bright);
+  }
+
+  h2 {
+    max-width: none;
+    margin: 2rem 0 0.65rem;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    line-height: 1.2;
+  }
+
+  p,
+  ul,
+  address {
+    margin-block: 0 0.875rem;
+  }
+
+  ul {
+    padding-inline-start: 1.25rem;
+  }
+
+  address {
+    font-style: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .privacy-policy > p:last-child {
+    margin-bottom: 0;
+  }
+</style>

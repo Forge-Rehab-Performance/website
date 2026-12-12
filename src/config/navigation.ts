@@ -1,6 +1,6 @@
 import { siteConfig } from './site';
 
-export type SitePage = 'home' | 'approach' | 'services' | 'about' | 'pricing' | 'faq' | 'contact' | 'not-found';
+export type SitePage = 'home' | 'approach' | 'services' | 'about' | 'pricing' | 'faq' | 'contact' | 'privacy-policy' | 'not-found';
 
 const route = (path = '') => `${siteConfig.basePath}${path}/`.replace('//', '/');
 

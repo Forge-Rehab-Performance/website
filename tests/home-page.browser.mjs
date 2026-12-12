@@ -67,7 +67,19 @@ try {
     }
     await page.screenshot({ path: `/tmp/forge-home-${width}.png`, fullPage: true });
     assert.equal(await page.locator('img').evaluateAll((images) => images.filter((image) => !image.complete || image.naturalWidth === 0).length), 0);
-    console.log(`Home page verified at ${width}px`);
+    const privacyLink = page.getByRole('contentinfo').getByRole('link', { name: 'Privacy Policy', exact: true });
+    assert.equal(await privacyLink.count(), 1, 'the footer exposes a clickable Privacy Policy link');
+    await privacyLink.click();
+    await page.waitForURL(`${origin}/privacy-policy/`);
+    await page.getByRole('main').getByRole('heading', { name: 'Privacy Policy', level: 1 }).waitFor();
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://rehabforge.com/privacy-policy/');
+    assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index, follow');
+    assert.equal(await page.locator('script[src*="googletagmanager"]').count(), 0);
+    assert.equal((await page.reload()).status(), 200);
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `privacy policy overflow at ${width}px`);
+    await page.screenshot({ path: `/tmp/forge-privacy-policy-${width}.png`, fullPage: true });
+    console.log(`Home page and footer privacy link verified at ${width}px`);
     await page.close();
   }
   const page = await browser.newPage();
@@ -113,6 +125,7 @@ try {
   }
   const sitemap = await (await page.request.get(`${origin}/sitemap-0.xml`)).text();
   assert.match(sitemap, /https:\/\/rehabforge\.com\/contact\//);
+  assert.match(sitemap, /https:\/\/rehabforge\.com\/privacy-policy\//);
   assert.doesNotMatch(sitemap, /\/contact\/thanks\//);
   console.log('Contact details, native form navigation, and thank-you page verified');
 } finally {
