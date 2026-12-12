@@ -45,6 +45,13 @@ try {
     assert.equal(await page.locator('.home-why tbody th[scope="row"]').count(), 4);
     assert.equal(await page.locator('.home-why tbody tr:last-child td:last-child').innerText(), 'Faster, targeted recovery built around your active goals');
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://rehabforge.com/');
+    const favicon = page.locator('link[rel="icon"]');
+    assert.equal(await favicon.count(), 1, 'the homepage declares a favicon');
+    const faviconPath = await favicon.getAttribute('href');
+    assert.equal(faviconPath, '/assets/branding/forge-mark.svg');
+    const iconResponse = await page.request.get(origin + faviconPath);
+    assert.equal(iconResponse.status(), 200);
+    assert.match(iconResponse.headers()['content-type'], /^image\/svg\+xml/);
     assert.equal(await page.locator('script[src*="googletagmanager"]').count(), 0);
     assert.equal(await page.locator('.footer-contact a[href="tel:9735543655"]').count(), 1);
     assert.equal(await page.locator('.footer-contact a[href="mailto:brandon@rehabforge.com"]').count(), 1);
@@ -76,6 +83,7 @@ try {
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index, follow');
     assert.equal(await page.locator('script[src*="googletagmanager"]').count(), 0);
     assert.equal((await page.reload()).status(), 200);
+    assert.equal(await favicon.getAttribute('href'), faviconPath);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `privacy policy overflow at ${width}px`);
     await page.screenshot({ path: `/tmp/forge-privacy-policy-${width}.png`, fullPage: true });

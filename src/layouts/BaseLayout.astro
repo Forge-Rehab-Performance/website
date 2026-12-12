@@ -2,6 +2,7 @@
 import GoogleAnalytics from '../components/integrations/analytics/GoogleAnalytics.astro';
 import StructuredData from '../components/seo/StructuredData.astro';
 import { seoConfig } from '../config/seo';
+import { siteConfig } from '../config/site';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -37,6 +38,7 @@ const robots = noindex ? 'noindex, nofollow' : 'index, follow';
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <meta name="theme-color" content={seoConfig.themeColor} />
+    <link rel="icon" type="image/svg+xml" href={siteConfig.logo} sizes="any" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
